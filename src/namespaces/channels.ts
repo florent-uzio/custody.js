@@ -3,10 +3,13 @@ import type {
   CreateChannelPathParams,
   DeleteChannelPathParams,
   EDS_Channel,
+  EDS_ChannelAuditEvent,
   EDS_ChannelCreate,
   EDS_ChannelUpdate,
   EDS_Event,
+  EDS_WebhookSigningKeySet,
   GetAllChannelsEventsPathParams,
+  GetChannelAuditEventsPathParams,
   GetChannelEventPathParams,
   GetChannelEventsPathParams,
   GetChannelPathParams,
@@ -41,5 +44,12 @@ export function createChannels(t: Transport) {
 
     listAllEvents: (params: GetAllChannelsEventsPathParams): Promise<EDS_Event[]> =>
       t.get(URLs.channelsEvents, params),
+
+    /** Audit trail of channel changes in a domain — `GET /v1/domains/{domainId}/channel-audit-events`. */
+    listAuditEvents: (params: GetChannelAuditEventsPathParams): Promise<EDS_ChannelAuditEvent[]> =>
+      t.get(URLs.channelAuditEvents, params),
+
+    /** Public keys (JWKS) that sign webhook deliveries — `GET /v1/webhook-signing-keys`. */
+    getWebhookSigningKeys: (): Promise<EDS_WebhookSigningKeySet> => t.get(URLs.webhookSigningKeys),
   } as const
 }

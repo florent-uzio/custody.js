@@ -189,6 +189,8 @@ export const URLs = createURLs({
   channelEvents: "/v1/domains/{domainId}/channels/{channelId}/events",
   channelEvent: "/v1/domains/{domainId}/channels/{channelId}/events/{eventId}",
   channelsEvents: "/v1/domains/{domainId}/channels/events",
+  channelAuditEvents: "/v1/domains/{domainId}/channel-audit-events",
+  webhookSigningKeys: "/v1/webhook-signing-keys",
 
   // Genesis
   genesis: "/v1/genesis",
