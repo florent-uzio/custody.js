@@ -15,11 +15,16 @@ export type TestChannelPathParams = operations["testChannel"]["parameters"]["pat
 export type GetChannelEventsPathParams = operations["getAllChannelEvents"]["parameters"]["path"]
 export type GetChannelEventPathParams = operations["getEvent"]["parameters"]["path"]
 export type GetAllChannelsEventsPathParams = operations["getAllEvents"]["parameters"]["path"]
+export type GetChannelAuditEventsPathParams =
+  operations["getChannelAuditEvents"]["parameters"]["path"]
 
 // Response / body types
 export type EDS_Channel = components["schemas"]["EDS_Channel"]
 export type EDS_Event = components["schemas"]["EDS_Event"]
 export type EDS_ChannelUpdate = components["schemas"]["EDS_ChannelUpdate"]
+export type EDS_ChannelAuditEvent = components["schemas"]["EDS_ChannelAuditEvent"]
+export type EDS_WebhookSigningJwk = components["schemas"]["EDS_WebhookSigningJwk"]
+export type EDS_WebhookSigningKeySet = components["schemas"]["EDS_WebhookSigningKeySet"]
 // The generated `components["schemas"]["EDS_WebhookChannelCreate"]` is uninhabited:
 // the spec's discriminator has no `mapping`, so openapi-typescript injects
 // `type: "EDS_WebhookChannelCreate"` and intersects it with the allOf branch's

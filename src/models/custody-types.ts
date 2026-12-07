@@ -2474,7 +2474,10 @@ export interface paths {
     }
     get?: never
     put?: never
-    /** Test a channel */
+    /**
+     * Test a channel
+     * @description A 503 means the signing key store is unreachable: nothing was sent, and the same request can succeed once it is reachable again.
+     */
     post: operations["testChannel"]
     delete?: never
     options?: never
@@ -3585,6 +3588,43 @@ export interface paths {
      * @description Read-only listing of the omnibus transfer table for bulk/reconciliation consumers (e.g. Portfolio Data Export). Returns every persisted ONCHAIN and OFFCHAIN leg whose source or destination tenant belongs to the structure, regardless of status, with the operation header left-joined (null on deposit legs, which carry no operation since deposits stopped creating one) and the source / destination tenant refs left-joined (null where the leg has no tenant on that side). The window is on createdAt (omnibus server time), half-open [createdAfter, createdBefore), required on both ends and at most 31 days wide. Results are sorted by (createdAt, id) ascending with no sort parameter, and totalElements/totalPages are populated on every page so a consumer can detect a partial read by comparing them across pages. A page walk is stable when no status filter is given and createdBefore is at least 60 seconds in the past: a leg becomes visible only once committed, so a bound inside the last minute (commit latency, replica clock skew) can admit a late row into a page already read. With transferStatuses or operationStatuses a leg changing state between two page reads shifts the rows after it, which the totals may not reveal; treat such a walk as a snapshot and restart it when totalElements changes. The response reflects committed state at request time; nothing is derived server-side. No balances and no addresses other than destAddress are returned.
      */
     get: operations["getOmnibusTransfers"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/v1/webhook-signing-keys": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get the public keys that verify webhook deliveries
+     * @description A 503 means the keys could not be checked against the signing key store: keep the keys you hold and retry later.
+     */
+    get: operations["getWebhookSigningKeys"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/v1/domains/{domainId}/channel-audit-events": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get channel audit events, newest first */
+    get: operations["getChannelAuditEvents"]
     put?: never
     post?: never
     delete?: never
@@ -13641,6 +13681,38 @@ export interface components {
       confirmedAt?: components["schemas"]["Omnibus_JsonNullableOffsetDateTime"]
       operation?: components["schemas"]["Omnibus_JsonNullableOmnibusTransferOperation"]
     }
+    EDS_WebhookSigningJwk: {
+      kty?: string
+      crv?: string
+      kid?: string
+      x?: string
+      use?: string
+      status?: string
+      whpk?: string
+      /**
+       * Format: int64
+       * @description When scheduled rotation stops publishing this key, in epoch seconds. A schedule, not a deadline: rotation can be withheld, and an active key keeps signing past its exp until it rotates, so do not drop a key only because its exp has passed. Absent on a next key.
+       */
+      exp?: number
+    }
+    EDS_WebhookSigningKeySet: {
+      keys?: components["schemas"]["EDS_WebhookSigningJwk"][]
+    }
+    EDS_ChannelAuditEvent: {
+      /** Format: uuid */
+      id?: string
+      /** Format: uuid */
+      channelId?: string
+      /** @enum {string} */
+      action?: "CREATE" | "UPDATE" | "DELETE"
+      /** @enum {string} */
+      outcome?: "SUCCESS" | "DENIED" | "REJECTED"
+      initiator?: string
+      oldConfig?: components["schemas"]["EDS_Channel"]
+      newConfig?: components["schemas"]["EDS_Channel"]
+      /** Format: date-time */
+      createdAt?: string
+    }
     Core_ApiBatchSignerSigningData: {
       participant: components["schemas"]["Core_Participant"]
       account: string
@@ -17621,7 +17693,7 @@ export interface operations {
           "text/plain": string
         }
       }
-      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError) */
+      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError); User not authorized (UnauthorizedError) */
       401: {
         headers: {
           [name: string]: unknown
@@ -23129,7 +23201,7 @@ export interface operations {
           "application/json": components["schemas"]["Export_MovementReportResponseDto"]
           /**
            * @example # metadata: {"exportId":"d394fae4-9d6b-4ab7-a3fa-c66e7a6caf56","recordCount":16,...}
-           *     "domainId","domainName","registeredAt","transactionId","onLedgerTransactionId","transferId","transferKind","enrichedTransactionValue","rawTransactionValue","ledgerName",...(39 columns)
+           *     "domainId","domainName","registeredAt","transactionId","onLedgerTransactionId","transferId","transferKind","enrichedTransactionValue","rawTransactionValue","ledgerName",...(40 columns)
            *     "5cd224fe-193e-8bce-c94c-c6c05245e2d1","My root domain","2026-08-17T10:54:04.130Z",...
            */
           "text/csv": string
@@ -23671,6 +23743,48 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["Omnibus_OmnibusTransferPageResponse"]
+        }
+      }
+    }
+  }
+  getWebhookSigningKeys: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "*/*": components["schemas"]["EDS_WebhookSigningKeySet"]
+        }
+      }
+    }
+  }
+  getChannelAuditEvents: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        domainId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "*/*": components["schemas"]["EDS_ChannelAuditEvent"][]
         }
       }
     }
