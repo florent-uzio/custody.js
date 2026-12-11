@@ -3,6 +3,7 @@ import type { Transport } from "../transport/index.js"
 import type {
   AddSponsoredAccountPathParams,
   AddSponsoredAccountsPathParams,
+  AddSponsoredDomainPathParams,
   AddSponsoredDomainsPathParams,
   CreateSponsorPathParams,
   DeleteSponsorPathParams,
@@ -39,6 +40,7 @@ import type {
   ListSponsorEventsQueryParams,
   ListSponsorsPathParams,
   RemoveSponsoredAccountPathParams,
+  RemoveSponsoredDomainPathParams,
   UpdateSponsorPathParams,
 } from "./sponsors.types.js"
 
@@ -122,6 +124,12 @@ export function createSponsors(t: Transport) {
 
     removeSponsoredAccount: (params: RemoveSponsoredAccountPathParams): Promise<void> =>
       t.delete(URLs.entitySponsoredAccount, params),
+
+    addSponsoredDomain: (params: AddSponsoredDomainPathParams): Promise<void> =>
+      t.put(URLs.entitySponsoredDomain, undefined, params, { sign: false }),
+
+    removeSponsoredDomain: (params: RemoveSponsoredDomainPathParams): Promise<void> =>
+      t.delete(URLs.entitySponsoredDomain, params),
 
     listEvents: (
       params: ListSponsorEventsPathParams,

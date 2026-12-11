@@ -61,6 +61,12 @@ export type AddSponsoredAccountPathParams =
 export type RemoveSponsoredAccountPathParams =
   operations["SponsorListController_removeSponsoredAccount"]["parameters"]["path"]
 
+export type AddSponsoredDomainPathParams =
+  operations["SponsorListController_addSponsoredDomain"]["parameters"]["path"]
+
+export type RemoveSponsoredDomainPathParams =
+  operations["SponsorListController_removeSponsoredDomain"]["parameters"]["path"]
+
 export type ListSponsorEventsPathParams =
   operations["EventController_getEvents"]["parameters"]["path"]
 export type ListSponsorEventsQueryParams =
