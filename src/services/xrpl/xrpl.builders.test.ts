@@ -32,7 +32,7 @@ const operation: Core_XrplOperation = {
   destinationTag: 0,
 }
 
-// Fully explicit options so no uuidv7()/dayjs() defaults are exercised — the
+// Fully explicit options so no uuidv7()/Date.now() defaults are exercised — the
 // output is deterministic (given a frozen clock).
 const optionsNoDescription: XrplIntentOptions = {
   expiryDays: 3,

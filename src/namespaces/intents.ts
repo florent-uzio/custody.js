@@ -1,4 +1,3 @@
-import dayjs from "dayjs"
 import { v7 as uuidv7 } from "uuid"
 
 import { URLs } from "../constants/urls.js"
@@ -32,6 +31,8 @@ import {
 } from "./intents.types.js"
 import type { Core_MeReference } from "./users.types.js"
 
+const MS_PER_DAY = 86_400_000
+
 /**
  * Envelope fields shared by every intent request — dry-run, propose, and
  * raw-sign. The caller supplies the `payload`; the envelope wraps the same
@@ -57,7 +58,7 @@ export function buildRequestEnvelope<TPayload>(
     author: { domainId: context.domainId, id: context.userId },
     customProperties: options.requestCustomProperties ?? {},
     ...(!isUndefined(options.description) && { description: options.description }),
-    expiryAt: dayjs().add(expiryDays, "day").toISOString(),
+    expiryAt: new Date(Date.now() + expiryDays * MS_PER_DAY).toISOString(),
     id: requestId,
     payload,
     targetDomainId: context.domainId,

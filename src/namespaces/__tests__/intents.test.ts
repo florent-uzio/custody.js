@@ -278,14 +278,17 @@ describe("createIntents", () => {
     })
 
     it("expires in a day by default, and honours expiryDays", async () => {
-      await intents.proposePayload(payload)
-      await intents.proposePayload(payload, { expiryDays: 30 })
+      vi.useFakeTimers({ toFake: ["Date"] })
+      vi.setSystemTime(new Date("2026-03-28T12:00:00.000Z"))
+      try {
+        await intents.proposePayload(payload)
+        await intents.proposePayload(payload, { expiryDays: 30 })
+      } finally {
+        vi.useRealTimers()
+      }
 
-      const day = 24 * 60 * 60 * 1000
-      const elapsed =
-        new Date(proposedRequest(1).expiryAt).getTime() -
-        new Date(proposedRequest(0).expiryAt).getTime()
-      expect(elapsed).toBeGreaterThan(28 * day)
+      expect(proposedRequest(0).expiryAt).toBe("2026-03-29T12:00:00.000Z")
+      expect(proposedRequest(1).expiryAt).toBe("2026-04-27T12:00:00.000Z")
     })
 
     it("omits description entirely when not provided, since the request is signed", async () => {
