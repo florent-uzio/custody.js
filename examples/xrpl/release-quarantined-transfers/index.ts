@@ -6,7 +6,10 @@ import { RippleCustody } from "@florent-uzio/custody"
  * Custody quarantines incoming transfers for compliance review. Until they are
  * released the amount is unavailable: the holder's next send fails its dry run
  * with `Not enough available funds (CurrentlyNotEnoughFunds)`, although the
- * tokens are on the ledger.
+ * tokens are on the ledger. That error comes from Custody and does not mention
+ * quarantine, so the SDK adds a hint: `xrpl.dryRunIntent` returns a
+ * `quarantineHint` (and `xrpl.proposeIntent*` with `dryRun: true` appends it
+ * to the error) saying how many quarantined transfers the sender has.
  *
  * `xrpl.releaseQuarantinedTransfers` takes the holder's r-address, finds its
  * quarantined transfers (every page of them) and proposes one
