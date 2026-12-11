@@ -1,5 +1,6 @@
 type  AddSponsoredAccountPathParams
 type  AddSponsoredAccountsPathParams
+type  AddSponsoredDomainPathParams
 type  AddSponsoredDomainsPathParams
 type  BatchPayloadInput
 value batchSignersToCustodyBatchSigners
@@ -429,6 +430,7 @@ type  ReleaseQuarantinedTransfersParams
 type  ReleaseQuarantinedTransfersResult
 type  ReleaseTransferIdsSelection
 type  RemoveSponsoredAccountPathParams
+type  RemoveSponsoredDomainPathParams
 type  RenewUserInvitationPathParams
 value RippleCustody
 type  RippleCustodyClientOptions

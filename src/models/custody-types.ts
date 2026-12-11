@@ -3584,8 +3584,8 @@ export interface paths {
       cookie?: never
     }
     /**
-     * List every transfer leg of an omnibus structure created in a time window (paginated, totals always populated)
-     * @description Read-only listing of the omnibus transfer table for bulk/reconciliation consumers (e.g. Portfolio Data Export). Returns every persisted ONCHAIN and OFFCHAIN leg whose source or destination tenant belongs to the structure, regardless of status, with the operation header left-joined (null on deposit legs, which carry no operation since deposits stopped creating one) and the source / destination tenant refs left-joined (null where the leg has no tenant on that side). The window is on createdAt (omnibus server time), half-open [createdAfter, createdBefore), required on both ends and at most 31 days wide. Results are sorted by (createdAt, id) ascending with no sort parameter, and totalElements/totalPages are populated on every page so a consumer can detect a partial read by comparing them across pages. A page walk is stable when no status filter is given and createdBefore is at least 60 seconds in the past: a leg becomes visible only once committed, so a bound inside the last minute (commit latency, replica clock skew) can admit a late row into a page already read. With transferStatuses or operationStatuses a leg changing state between two page reads shifts the rows after it, which the totals may not reveal; treat such a walk as a snapshot and restart it when totalElements changes. The response reflects committed state at request time; nothing is derived server-side. No balances and no addresses other than destAddress are returned.
+     * List the transfer legs of an omnibus structure by creation-time window or by custody transaction order id (paginated, totals always populated)
+     * @description Read-only listing of the omnibus transfer table for bulk/reconciliation consumers (e.g. Portfolio Data Export). Returns every persisted ONCHAIN and OFFCHAIN leg whose source or destination tenant belongs to the structure, regardless of status, with the operation header left-joined (null on deposit legs, which carry no operation since deposits stopped creating one) and the source / destination tenant refs left-joined (null where the leg has no tenant on that side). The window is on createdAt (omnibus server time), half-open [createdAfter, createdBefore), required on both ends and at most 31 days wide, unless custodyTransactionOrderIds is given: the legs of a custody order are then selected whatever their age, and the window is an optional further restriction. Results are sorted by (createdAt, id) ascending with no sort parameter, and totalElements/totalPages are populated on every page so a consumer can detect a partial read by comparing them across pages. A page walk is stable when no status filter is given and createdBefore is at least 60 seconds in the past: a leg becomes visible only once committed, so a bound inside the last minute (commit latency, replica clock skew) can admit a late row into a page already read. With transferStatuses or operationStatuses a leg changing state between two page reads shifts the rows after it, which the totals may not reveal; treat such a walk as a snapshot and restart it when totalElements changes. The same holds for custodyTransactionOrderIds while a sweep is in flight: the order id is stamped on a leg when the sweep claims it and cleared if the sweep is reverted, so walk only completed orders or restart on a changed total. The response reflects committed state at request time; nothing is derived server-side. No balances and no addresses other than destAddress are returned.
      */
     get: operations["getOmnibusTransfers"]
     put?: never
@@ -3628,6 +3628,48 @@ export interface paths {
     put?: never
     post?: never
     delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/v1/domains/{domainId}/account/{entityId}/sponsored-domains/{sponsoredDomainId}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Add a single sponsored domain (idempotent) */
+    put: operations["SponsorListController_addSponsoredDomain"]
+    post?: never
+    /** Remove a single sponsored domain */
+    delete: operations["SponsorListController_removeSponsoredDomain"]
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/v1/domain/{domainId}/account/{entityId}/sponsored-domains/{sponsoredDomainId}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /**
+     * Add a single sponsored domain (idempotent)
+     * @deprecated
+     */
+    put: operations["SponsorListController_addSponsoredDomain_legacyDomain"]
+    post?: never
+    /**
+     * Remove a single sponsored domain
+     * @deprecated
+     */
+    delete: operations["SponsorListController_removeSponsoredDomain_legacyDomain"]
     options?: never
     head?: never
     patch?: never
@@ -4216,7 +4258,7 @@ export interface components {
       | "TransientIssue"
       | "InvalidBatchSignature"
     /** @enum {string} */
-    Core_ApiInterruptedTransactionCause: "Cancellation" | "Internal" | "Replacement"
+    Core_ApiInterruptedTransactionCause: "Cancellation" | "Internal" | "Replacement" | "Expiration"
     Core_ApiManifest: {
       data: components["schemas"]["Core_Manifest"]
       /** Format: base64 */
@@ -4345,6 +4387,7 @@ export interface components {
        */
       status: "Failed"
     }
+    /** @description The transaction was stopped by a decision recorded through the notary, which processing obeys: a client cancellation (cause Cancellation), a replacement by another order (Replacement), an order not prepared in time (Expiration), or a platform decision (Internal). Different from Failed, where processing itself finds that the transaction cannot go through. */
     Core_ApiTransactionProcessingDetails_Interrupted: {
       reason: string
       cause: components["schemas"]["Core_ApiInterruptedTransactionCause"]
@@ -6658,6 +6701,7 @@ export interface components {
        * @enum {string}
        */
       type: "v0_CreateTransactionOrder"
+      expireWhen?: components["schemas"]["Core_ExpireWhen"]
     }
     Core_QuarantineApplied: {
       /** Format: uuid */
@@ -7895,6 +7939,7 @@ export interface components {
       ledgerId?: string
       parameters: components["schemas"]["Core_TransactionOrderParameters"]
       metadata: components["schemas"]["Core_EntityMetadata"]
+      expireWhen?: components["schemas"]["Core_ExpireWhen"]
     }
     /** @enum {string} */
     Core_TransactionOrderParameterType:
@@ -9517,6 +9562,7 @@ export interface components {
        * @enum {string}
        */
       type: "v0_CreateTransactionOrder"
+      expireWhen?: components["schemas"]["Core_ExpireWhen"]
     }
     Core_v0_CreateTransferOrder: {
       /** Format: uuid */
@@ -9538,6 +9584,7 @@ export interface components {
        */
       type: "v0_CreateTransferOrder"
       memo?: string
+      expireWhen?: components["schemas"]["Core_ExpireWhen"]
     }
     Core_v0_CreateUser: {
       /** Format: uuid */
@@ -11162,6 +11209,8 @@ export interface components {
       /** Format: uuid */
       createdBy: string
       type: string
+      /** @enum {string} */
+      scope?: "SELF" | "DESCENDANTS" | "SELF_AND_DESCENDANTS"
     }
     EDS_WebhookChannelCreate: {
       type: "EDS_WebhookChannelCreate"
@@ -11200,6 +11249,8 @@ export interface components {
       lastUpdatedAt?: string
       /** Format: double */
       errorRate?: number
+      /** @enum {string} */
+      scope?: "SELF" | "DESCENDANTS" | "SELF_AND_DESCENDANTS"
     }
     EDS_ChannelUpdate: {
       name?: string
@@ -11210,6 +11261,8 @@ export interface components {
       maxRetries?: number
       /** Format: uuid */
       lastUpdatedBy?: string
+      /** @enum {string} */
+      scope?: "SELF" | "DESCENDANTS" | "SELF_AND_DESCENDANTS"
     }
     EDS_Event: {
       /** Format: uuid */
@@ -13712,6 +13765,13 @@ export interface components {
       newConfig?: components["schemas"]["EDS_Channel"]
       /** Format: date-time */
       createdAt?: string
+    }
+    Core_ExpireWhen: {
+      /**
+       * Format: int32
+       * @description Hours, from 1 to 168, after the order's creation within which it must be prepared. An order still waiting for preparation past this delay is interrupted with the cause Expiration. Absent: 168 hours.
+       */
+      notPreparedWithinHours?: number
     }
     Core_ApiBatchSignerSigningData: {
       participant: components["schemas"]["Core_Participant"]
@@ -23665,11 +23725,11 @@ export interface operations {
   }
   getOmnibusTransfers: {
     parameters: {
-      query: {
-        /** @description Inclusive lower bound on the transfer's createdAt. */
-        createdAfter: string
-        /** @description Exclusive upper bound on the transfer's createdAt. Must be strictly after createdAfter and at most 31 days after it, else 400. For a stable page walk set it at least 60 seconds before the current time. */
-        createdBefore: string
+      query?: {
+        /** @description Inclusive lower bound on the transfer's createdAt. Required, with createdBefore, unless custodyTransactionOrderIds is given; then the two bounds are optional together (one without the other is 400). */
+        createdAfter?: string
+        /** @description Exclusive upper bound on the transfer's createdAt. Required, with createdAfter, unless custodyTransactionOrderIds is given. Must be strictly after createdAfter and at most 31 days after it, else 400. For a stable page walk set it at least 60 seconds before the current time. */
+        createdBefore?: string
         /** @description Restricts results to these transfer types. Absent means both. */
         transferTypes?: ("ONCHAIN" | "OFFCHAIN")[]
         /** @description Restricts results to these transfer statuses. Absent means all. */
@@ -23699,6 +23759,8 @@ export interface operations {
         page?: number
         /** @description Page size, at most 1000. Absent means the server's configured default applies (currently 20; runtime-configurable, not a fixed contract value). */
         size?: number
+        /** @description Restricts results to the legs stamped with one of these custody transaction order ids (OR semantics; an id no leg carries contributes nothing), whatever their createdAt. At most 50. The cap keeps a request of order ids alone, with the service token, inside the server's 8 KB limit on request line plus headers; a request that also carries a long tickerIds list can still exceed it and is then rejected by the server before this API answers, without the usual error body. When given, createdAfter and createdBefore are optional; when also given they further restrict the result as usual. Every other filter combines with it as today. */
+        custodyTransactionOrderIds?: string[]
       }
       header?: never
       path: {
@@ -23718,7 +23780,7 @@ export interface operations {
           "application/json": components["schemas"]["Omnibus_OmnibusTransferPageResponse"]
         }
       }
-      /** @description Invalid request parameters: createdAfter not before createdBefore, window wider than 31 days, role without tenantId, size above 1000, more than 100 tickerIds, or page × size beyond 2^31 - 1 */
+      /** @description Invalid request parameters: a window bound missing without custodyTransactionOrderIds (or one bound without the other), createdAfter not before createdBefore, window wider than 31 days, role without tenantId, size above 1000, more than 100 tickerIds, more than 50 custodyTransactionOrderIds, or page × size beyond 2^31 - 1 */
       400: {
         headers: {
           [name: string]: unknown
@@ -23786,6 +23848,162 @@ export interface operations {
         content: {
           "*/*": components["schemas"]["EDS_ChannelAuditEvent"][]
         }
+      }
+    }
+  }
+  SponsorListController_addSponsoredDomain: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Sponsor domain ID */
+        domainId: string
+        /** @description Sponsor account ID */
+        entityId: string
+        /** @description Target sponsored domain ID */
+        sponsoredDomainId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description No Content (unchanged) */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Sponsor not found */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Already sponsored by another sponsor */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  SponsorListController_removeSponsoredDomain: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Sponsor domain ID */
+        domainId: string
+        /** @description Sponsor account ID */
+        entityId: string
+        /** @description Target sponsored domain ID */
+        sponsoredDomainId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Removed */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not found or owned by another sponsor */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  SponsorListController_addSponsoredDomain_legacyDomain: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Sponsor domain ID */
+        domainId: string
+        /** @description Sponsor account ID */
+        entityId: string
+        /** @description Target sponsored domain ID */
+        sponsoredDomainId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description No Content (unchanged) */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Sponsor not found */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Already sponsored by another sponsor */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  SponsorListController_removeSponsoredDomain_legacyDomain: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Sponsor domain ID */
+        domainId: string
+        /** @description Sponsor account ID */
+        entityId: string
+        /** @description Target sponsored domain ID */
+        sponsoredDomainId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Removed */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not found or owned by another sponsor */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
       }
     }
   }

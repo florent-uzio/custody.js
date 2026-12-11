@@ -205,6 +205,8 @@ export const URLs = createURLs({
   sponsoredDomains: "/v1/domains/{domainId}/sponsors/sponsored-domains",
   entitySponsorableDomains: "/v1/domains/{domainId}/account/{entityId}/sponsorable-domains",
   entitySponsoredDomains: "/v1/domains/{domainId}/account/{entityId}/sponsored-domains",
+  entitySponsoredDomain:
+    "/v1/domains/{domainId}/account/{entityId}/sponsored-domains/{sponsoredDomainId}",
   entitySponsorableAccounts: "/v1/domains/{domainId}/account/{entityId}/sponsorable-accounts",
   entitySponsoredAccounts: "/v1/domains/{domainId}/account/{entityId}/sponsored-accounts",
   entitySponsoredAccount:
@@ -264,6 +266,7 @@ type IntentionallyUnmapped =
   | "/v1/domain/{domainId}/sponsors/sponsored-domains"
   | "/v1/domain/{domainId}/account/{entityId}/sponsorable-domains"
   | "/v1/domain/{domainId}/account/{entityId}/sponsored-domains"
+  | "/v1/domain/{domainId}/account/{entityId}/sponsored-domains/{sponsoredDomainId}"
   | "/v1/domain/{domainId}/account/{entityId}/sponsorable-accounts"
   | "/v1/domain/{domainId}/account/{entityId}/sponsored-accounts"
   | "/v1/domain/{domainId}/account/{entityId}/sponsored-accounts/domains/{sponsoredAccountDomainId}/accounts/{sponsoredAccountId}"
