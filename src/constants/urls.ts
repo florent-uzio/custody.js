@@ -34,6 +34,7 @@ export const URLs = createURLs({
   vault: "/v1/vaults/{vaultId}",
   vaultOperationsPrepared: "/v1/vaults/{vaultId}/operations/prepared",
   vaultOperationsSigned: "/v1/vaults/operations/signed",
+  vaultOperationsSignedImport: "/v1/vaults/operations/signed/{importId}",
 
   // Policies
   policies: "/v1/domains/{domainId}/policies",

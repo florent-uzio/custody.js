@@ -109,6 +109,10 @@ type  Core_IntentDryRunResponse
 type  Core_IntentDryRunResponse_v0_CreateTransactionOrder
 type  Core_IntentResponse
 type  Core_IntentStatus
+type  Core_InvitationAnswerIn
+type  Core_InvitationIn
+type  Core_InvitationOut
+type  Core_InvitationPage
 type  Core_LocationsCollection
 type  Core_ManifestsCollection
 type  Core_MeReference
@@ -122,6 +126,7 @@ type  Core_PolicyScope
 type  Core_ProposeIntentBody
 type  Core_ProposeUserIntentPayload
 type  Core_ProvidersCollection
+type  Core_PublicInvitationOut
 type  Core_RejectIntentBody
 type  Core_RemainingDomainUsers
 type  Core_RemainingUsersIntentPathParams
@@ -168,6 +173,7 @@ type  Core_XrplFeeStrategy
 type  Core_XrplMemo
 type  Core_XrplOperation
 type  Core_XrplSponsorshipParams
+type  CoreExtensions_ImportStatus
 type  CoreExtensions_InvitationAnswerIn
 type  CoreExtensions_InvitationIn
 type  CoreExtensions_InvitationOut
@@ -287,6 +293,7 @@ type  GetEndpointsPathParams
 type  GetEndpointsQueryParams
 type  GetEventsPathParams
 type  GetEventsQueryParams
+type  GetImportStatusPathParams
 type  GetKnownUserRolesPathParams
 type  GetLatestAddressPathParams
 type  GetLatestAddressQueryParams

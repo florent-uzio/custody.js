@@ -1,4 +1,4 @@
-import type { operations, paths } from "../models/custody-types.js"
+import type { components, operations, paths } from "../models/custody-types.js"
 
 // Request types
 
@@ -8,6 +8,8 @@ export type GetVaultPathParams = operations["getVault"]["parameters"]["path"]
 
 export type ExportPreparedOperationsPathParams =
   paths["/v1/vaults/{vaultId}/operations/prepared"]["get"]["parameters"]["path"]
+
+export type GetImportStatusPathParams = operations["getImportStatus"]["parameters"]["path"]
 
 export type ImportPreparedOperationsRequestBody = {
   /**
@@ -25,4 +27,6 @@ export type Core_ApiVault =
   operations["getVault"]["responses"]["200"]["content"]["application/json"]
 
 export type Core_ExportPreparedOperationsResponse =
-  paths["/v1/vaults/{vaultId}/operations/prepared"]["get"]["responses"]["200"]["content"]
+  paths["/v1/vaults/{vaultId}/operations/prepared"]["get"]["responses"]["200"]["content"]["application/octet-stream"]
+
+export type CoreExtensions_ImportStatus = components["schemas"]["CoreExtensions_ImportStatus"]

@@ -13,6 +13,11 @@ export type RequestConfig = {
    */
   sign?: boolean
   /**
+   * GET-only. When `true`, a successful response body resolves as received
+   * instead of being parsed as JSON. Used for file downloads.
+   */
+  rawResponse?: boolean
+  /**
    * Which API surface the endpoint belongs to (ADR-0007). The version guard
    * only gates a surface whose capabilities it actually resolved, so the
    * `client.internal.*` namespaces must set `"internal"`.

@@ -22,6 +22,20 @@ import { quarantineStatusHint } from "./quarantine-status-hint.js"
 import { signatureMismatchHint } from "./signature-hint.js"
 
 /**
+ * Response transform for file downloads: axios would otherwise turn a JSON file
+ * into an object. Error bodies are still parsed, so `CustodyError` keeps its
+ * `reason`.
+ */
+function parseErrorBodyOnly(data: string, _headers: unknown, status?: number): unknown {
+  if (status !== undefined && status < 300) return data
+  try {
+    return JSON.parse(data)
+  } catch {
+    return data
+  }
+}
+
+/**
  * ApiService handles authenticated API requests and token management
  */
 export class ApiService {
@@ -315,10 +329,15 @@ export class ApiService {
   public async get<T>(
     url: string,
     params?: AxiosRequestConfig["params"],
-    config?: AxiosRequestConfig,
+    config?: AxiosRequestConfig & { rawResponse?: boolean },
   ): Promise<T> {
+    const { rawResponse, ...rest } = config ?? {}
     try {
-      const response = await this.apiClient.get<T>(url, { ...config, params })
+      const response = await this.apiClient.get<T>(url, {
+        ...rest,
+        ...(rawResponse && { transformResponse: parseErrorBodyOnly }),
+        params,
+      })
       return response.data
     } catch (error) {
       this.handleRequestError(error, "GET")

@@ -23,8 +23,10 @@ export function extractCapabilities(doc) {
   const version = doc?.info?.["x-app-version"] ?? "unknown"
 
   const endpoints = []
-  for (const [path, item] of Object.entries(doc?.paths ?? {})) {
+  for (const [rawPath, item] of Object.entries(doc?.paths ?? {})) {
     if (item === null || typeof item !== "object") continue
+    // Some releases emit `//v1/…`; the guard matches against `/v1/…`
+    const path = rawPath.replace(/^\/+/, "/")
     for (const method of HTTP_METHODS) {
       if (item[method]) endpoints.push(`${method.toUpperCase()} ${path}`)
     }

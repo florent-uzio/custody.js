@@ -1048,69 +1048,17 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description List user invitations */
-    get: {
-      parameters: {
-        query?: {
-          limit?: number
-          startingAfter?: string
-          sortOrder?: components["schemas"]["CoreExtensions_SortOrder"]
-          sortBy?: components["schemas"]["CoreExtensions_SortBy"]
-          status?: components["schemas"]["CoreExtensions_InvitationStatusQuery"][]
-          alias?: string
-          "roles[]"?: string[]
-        }
-        header?: never
-        path: {
-          domainId: string
-        }
-        cookie?: never
-      }
-      requestBody?: never
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_InvitationPaginationResult"]
-            "text/json": components["schemas"]["CoreExtensions_InvitationPaginationResult"]
-          }
-        }
-      }
-    }
+    /**
+     * List user invitations
+     * @description List user invitations
+     */
+    get: operations["getInvitations"]
     put?: never
-    /** @description Create a user invitation */
-    post: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          domainId: string
-        }
-        cookie?: never
-      }
-      requestBody?: {
-        content: {
-          "application/json": components["schemas"]["CoreExtensions_InvitationIn"]
-          "text/json": components["schemas"]["CoreExtensions_InvitationIn"]
-          "application/*+json": components["schemas"]["CoreExtensions_InvitationIn"]
-        }
-      }
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_InvitationOut"]
-            "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
-          }
-        }
-      }
-    }
+    /**
+     * Create a user invitation
+     * @description Create a user invitation
+     */
+    post: operations["createInvitation"]
     delete?: never
     options?: never
     head?: never
@@ -1124,31 +1072,11 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description Get user invitation details */
-    get: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          domainId: string
-          id: string
-        }
-        cookie?: never
-      }
-      requestBody?: never
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_InvitationOut"]
-            "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
-          }
-        }
-      }
-    }
+    /**
+     * Get a user invitation
+     * @description Get user invitation details
+     */
+    get: operations["getInvitation"]
     put?: never
     post?: never
     delete?: never
@@ -1166,31 +1094,11 @@ export interface paths {
     }
     get?: never
     put?: never
-    /** @description Cancel a user invitation */
-    post: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          domainId: string
-          id: string
-        }
-        cookie?: never
-      }
-      requestBody?: never
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_InvitationOut"]
-            "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
-          }
-        }
-      }
-    }
+    /**
+     * Cancel a user invitation
+     * @description Cancel a user invitation
+     */
+    post: operations["cancelInvitation"]
     delete?: never
     options?: never
     head?: never
@@ -1206,31 +1114,11 @@ export interface paths {
     }
     get?: never
     put?: never
-    /** @description Renew a user invitation */
-    post: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          domainId: string
-          id: string
-        }
-        cookie?: never
-      }
-      requestBody?: never
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_InvitationOut"]
-            "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
-          }
-        }
-      }
-    }
+    /**
+     * Renew an expired user invitation
+     * @description Renew a user invitation
+     */
+    post: operations["renewInvitation"]
     delete?: never
     options?: never
     head?: never
@@ -1246,31 +1134,11 @@ export interface paths {
     }
     get?: never
     put?: never
-    /** @description Complete a user invitation */
-    post: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          domainId: string
-          id: string
-        }
-        cookie?: never
-      }
-      requestBody?: never
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_InvitationOut"]
-            "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
-          }
-        }
-      }
-    }
+    /**
+     * Complete a user invitation
+     * @description Complete a user invitation
+     */
+    post: operations["completeInvitation"]
     delete?: never
     options?: never
     head?: never
@@ -1284,58 +1152,17 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description Get public data of user invitation */
-    get: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          idOrCode: string
-        }
-        cookie?: never
-      }
-      requestBody?: never
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_PublicInvitationOut"]
-            "text/json": components["schemas"]["CoreExtensions_PublicInvitationOut"]
-          }
-        }
-      }
-    }
+    /**
+     * Get public data of a user invitation
+     * @description Get public data of user invitation
+     */
+    get: operations["getPublicInvitation"]
     put?: never
-    /** @description Fill a user invitation */
-    post: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          idOrCode: string
-        }
-        cookie?: never
-      }
-      requestBody?: {
-        content: {
-          "application/json": components["schemas"]["CoreExtensions_InvitationAnswerIn"]
-          "text/json": components["schemas"]["CoreExtensions_InvitationAnswerIn"]
-          "application/*+json": components["schemas"]["CoreExtensions_InvitationAnswerIn"]
-        }
-      }
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content?: never
-        }
-      }
-    }
+    /**
+     * Register the invitee's device public key
+     * @description Fill a user invitation
+     */
+    post: operations["answerInvitation"]
     delete?: never
     options?: never
     head?: never
@@ -1349,29 +1176,14 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description Export prepared operations */
-    get: {
-      parameters: {
-        query?: never
-        header?: never
-        path: {
-          vaultId: string
-        }
-        cookie?: never
-      }
-      requestBody?: never
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/octet-stream": string
-          }
-        }
-      }
-    }
+    /**
+     * Export prepared operations
+     * @description Fetches, as the given vault, its pending accounts, prepared transactions,
+     *     pending manifests, pending rewraps and pending backups from HMZ and returns them as one
+     *     export file (shared export format, sealed with Argon2id + AES-256-GCM
+     *     under the configured passphrase unless the passphrase is the plaintext marker).
+     */
+    get: operations["exportPreparedOperations"]
     put?: never
     post?: never
     delete?: never
@@ -1389,40 +1201,28 @@ export interface paths {
     }
     get?: never
     put?: never
-    /** @description Import signed operations */
-    post: {
-      parameters: {
-        query?: never
-        header?: never
-        path?: never
-        cookie?: never
-      }
-      requestBody?: {
-        content: {
-          "multipart/form-data": {
-            files: string[]
-          }
-        }
-      }
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown
-          }
-          content?: never
-        }
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown
-          }
-          content: {
-            "application/json": components["schemas"]["CoreExtensions_ErrorMessages"]
-          }
-        }
-      }
-    }
+    /**
+     * Import signed operations
+     * @description Decodes every uploaded file as the shared import format, then submits every
+     *     entry (accounts, transactions, manifests, rewraps, backups, vault registration) to HMZ as
+     *     the entry's own vault, in file order. Nothing is submitted
+     *     before every file has been decoded. Vault registration entries are
+     *     submitted only when HMZ reports the vault as not completed. Refused entries
+     *     are collected; the upload succeeds only if none was refused. The request
+     *     body is limited to `ColdBridge__MaxPayloadSizeBytes` (20 MiB by default)
+     *     and is processed in memory.
+     *
+     *     Admission (CPROV-562): an upload with more than `ColdBridge__MaxEntriesPerUpload`
+     *     entries (20 000 by default) is refused with 400 before anything is submitted; at most
+     *     `ColdBridge__MaxConcurrentImports` imports (2 by default) run at once across sessions,
+     *     429 beyond. An upload with at least `ColdBridge__AsyncImportMinEntries` entries (500 by
+     *     default; 0 disables it) is answered 202 with an import id and submitted in the
+     *     background: poll `GET /v1/vaults/operations/signed/{importId}`. An entry HMZ accepted
+     *     in an earlier upload of this process (same category, id and signed payload) is skipped,
+     *     so a re-upload after a lost answer submits nothing twice; this memory and the import
+     *     statuses are lost on restart.
+     */
+    post: operations["importSignedOperations"]
     delete?: never
     options?: never
     head?: never
@@ -3596,43 +3396,6 @@ export interface paths {
     patch?: never
     trace?: never
   }
-  "/v1/webhook-signing-keys": {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    /**
-     * Get the public keys that verify webhook deliveries
-     * @description A 503 means the keys could not be checked against the signing key store: keep the keys you hold and retry later.
-     */
-    get: operations["getWebhookSigningKeys"]
-    put?: never
-    post?: never
-    delete?: never
-    options?: never
-    head?: never
-    patch?: never
-    trace?: never
-  }
-  "/v1/domains/{domainId}/channel-audit-events": {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    /** Get channel audit events, newest first */
-    get: operations["getChannelAuditEvents"]
-    put?: never
-    post?: never
-    delete?: never
-    options?: never
-    head?: never
-    patch?: never
-    trace?: never
-  }
   "/v1/domains/{domainId}/account/{entityId}/sponsored-domains/{sponsoredDomainId}": {
     parameters: {
       query?: never
@@ -3670,6 +3433,70 @@ export interface paths {
      * @deprecated
      */
     delete: operations["SponsorListController_removeSponsoredDomain_legacyDomain"]
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/v1/webhook-signing-keys": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get the public keys that verify webhook deliveries
+     * @description A 503 means the keys could not be checked against the signing key store: keep the keys you hold and retry later.
+     */
+    get: operations["getWebhookSigningKeys"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/v1/domains/{domainId}/channel-audit-events": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get channel audit events, newest first */
+    get: operations["getChannelAuditEvents"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/v1/vaults/operations/signed/{importId}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Status of an import accepted with 202
+     * @description The progress and, once finished, the refusals of an import submitted in the background
+     *     (CPROV-562), for any valid operator session (one whose user holds the operator role when
+     *     `ColdBridge__OperatorRole` is set). Statuses: `pending` (accepted, not started),
+     *     `running`, `completed` (every entry answered; `errors` lists the refusals, in the shape of
+     *     the synchronous 400 body, empty when none) and `failed` (aborted: HMZ gave no usable
+     *     answer for an entry; the entries not submitted are listed as in the synchronous case).
+     *     Finished imports are kept until 100 newer ones exist, or fewer when their refusal lists
+     *     are large (about 8 MiB kept in total); every status is lost on restart.
+     */
+    get: operations["getImportStatus"]
+    put?: never
+    post?: never
+    delete?: never
     options?: never
     head?: never
     patch?: never
@@ -9952,7 +9779,12 @@ export interface components {
       reason: string
       message: string
       additionalDetails: components["schemas"]["CoreExtensions_ErrorMessage"][]
-    }
+    } & (WithRequired<
+      components["schemas"]["CoreExtensions_ErrorMessage"],
+      "message" | "reason"
+    > & {
+      additionalDetails: components["schemas"]["CoreExtensions_ErrorMessage"][]
+    })
     /** @enum {string} */
     CoreExtensions_IntentLockStatus: "Unlocked" | "Locked"
     CoreExtensions_InvitationAnswerIn: {
@@ -11284,7 +11116,10 @@ export interface components {
     GasStation_AlertLimitDto: {
       /** @description Ticker/token UUID */
       tickerId: string
-      /** @description Alert threshold amount */
+      /**
+       * @description Alert threshold in the ledger's smallest unit (e.g. sun for TRX, wei for ETH), compared with the sponsor balance
+       * @example 20000000
+       */
       amount: string
     }
     GasStation_BalanceStatusDto: {
@@ -11303,7 +11138,9 @@ export interface components {
       status: "healthy" | "critical"
     }
     GasStation_SponsorResponseDto: {
+      /** @description Derived from the sponsored targets: account, domain or none */
       type: string
+      /** @description Sponsored accounts of the path domain: the list PUT accountIds replaces (see accounts for all) */
       accountIds: string[]
       includeSubDomains: boolean
       alertLimit: components["schemas"]["GasStation_AlertLimitDto"][]
@@ -11311,14 +11148,16 @@ export interface components {
       balanceStatus?: components["schemas"]["GasStation_BalanceStatusDto"][]
       /** @description Number of tickers in critical status. Omitted if balance fetch fails. */
       criticalCount?: number
+      /** @description Every sponsored account with its domain */
+      accounts: components["schemas"]["GasStation_SponsoredAccountDto"][]
     }
     GasStation_CreateSponsorDto: {
       /**
-       * @description Type of sponsorship
+       * @description Type of sponsorship. On update, a type other than the current one removes the current targets, even when accountIds is omitted.
        * @enum {string}
        */
       type: "domain" | "account" | "none"
-      /** @description Array of account UUIDs to sponsor */
+      /** @description UUIDs of the accounts to sponsor, in the path domain (type account). Accounts of another domain, sub-domains included, go through POST .../sponsored-accounts. On update, the sponsored accounts of the path domain become exactly this list, [] included (accounts of other domains are kept); omit it (or send null) to keep them, and use type none to remove every target. The sponsor account itself is rejected (400). At most 100 per request, while repeated adds can take a path domain past that: above 100, omit it to keep them. */
       accountIds?: string[]
       /**
        * @description Include subdomains in sponsorship
@@ -11337,11 +11176,11 @@ export interface components {
     }
     GasStation_UpdateSponsorDto: {
       /**
-       * @description Type of sponsorship
+       * @description Type of sponsorship. On update, a type other than the current one removes the current targets, even when accountIds is omitted.
        * @enum {string}
        */
       type: "domain" | "account" | "none"
-      /** @description Array of account UUIDs to sponsor */
+      /** @description UUIDs of the accounts to sponsor, in the path domain (type account). Accounts of another domain, sub-domains included, go through POST .../sponsored-accounts. On update, the sponsored accounts of the path domain become exactly this list, [] included (accounts of other domains are kept); omit it (or send null) to keep them, and use type none to remove every target. The sponsor account itself is rejected (400). At most 100 per request, while repeated adds can take a path domain past that: above 100, omit it to keep them. */
       accountIds?: string[]
       /**
        * @description Include subdomains in sponsorship
@@ -13501,6 +13340,8 @@ export interface components {
        * @enum {string}
        */
       type: "Sui"
+      /** @description Base58-encoded Sui chain identifier (32-byte genesis checkpoint digest). */
+      chainId?: string
     }
     Core_OnLedgerData_Canton: {
       contractId?: string
@@ -13734,6 +13575,11 @@ export interface components {
       confirmedAt?: components["schemas"]["Omnibus_JsonNullableOffsetDateTime"]
       operation?: components["schemas"]["Omnibus_JsonNullableOmnibusTransferOperation"]
     }
+    GasStation_SponsoredAccountDto: {
+      accountId: string
+      /** @description Domain of the sponsored account */
+      domainId: string
+    }
     EDS_WebhookSigningJwk: {
       kty?: string
       crv?: string
@@ -13772,6 +13618,219 @@ export interface components {
        * @description Hours, from 1 to 168, after the order's creation within which it must be prepared. An order still waiting for preparation past this delay is interrupted with the cause Expiration. Absent: 168 hours.
        */
       notPreparedWithinHours?: number
+    }
+    Core_InvitationAnswerIn: {
+      publicKey: string
+    }
+    Core_InvitationAuthor: {
+      /** Format: uuid */
+      id: string
+      /** Format: uuid */
+      domainId: string
+    }
+    Core_InvitationIn: {
+      user: components["schemas"]["Core_InvitedUserIn"]
+      /** Format: int32 */
+      numberSecondsOfValidity: number
+    }
+    Core_InvitationMetadata: {
+      /** Format: date-time */
+      createdAt: string
+      /** Format: date-time */
+      lastModifiedAt: string
+      createdBy: components["schemas"]["Core_InvitationAuthor"]
+    }
+    Core_InvitationOut: {
+      /** Format: uuid */
+      id: string
+      code: string
+      status: components["schemas"]["Core_InvitationStatus"]
+      /** Format: date-time */
+      validUntil: string
+      user: components["schemas"]["Core_InvitedUserOut"]
+      metadata: components["schemas"]["Core_InvitationMetadata"]
+    }
+    Core_InvitationPage: {
+      items: components["schemas"]["Core_InvitationOut"][]
+      /** Format: int32 */
+      count: number
+      /** Format: uuid */
+      currentStartingAfter?: string
+      /** Format: uuid */
+      nextStartingAfter?: string
+    }
+    /** @enum {string} */
+    Core_InvitationSortBy: "Code" | "ValidUntil" | "CreatedAt" | "LastModifiedAt" | "Alias"
+    /** @enum {string} */
+    Core_InvitationStatus: "Pending" | "DeviceRegistered" | "Expired" | "Cancelled" | "Completed"
+    /** @enum {string} */
+    Core_InvitationStatusFilter:
+      | "Pending"
+      | "DeviceRegistered"
+      | "Expired"
+      | "Cancelled"
+      | "Completed"
+      | "Active"
+    Core_InvitedUserIn: {
+      alias: string
+      customProperties: components["schemas"]["Core_Map_String"]
+      description?: string
+      /** Format: uuid */
+      id: string
+      lock: components["schemas"]["Core_InvitedUserLock"]
+      roles: string[]
+    }
+    /** @enum {string} */
+    Core_InvitedUserLock: "Unlocked" | "Locked"
+    Core_InvitedUserOut: {
+      alias: string
+      customProperties: components["schemas"]["Core_Map_String"]
+      description?: string
+      /** Format: uuid */
+      id: string
+      /** Format: uuid */
+      domainId: string
+      lock: components["schemas"]["Core_InvitedUserLock"]
+      roles: string[]
+      publicKey?: string
+    }
+    Core_Map_String: {
+      [key: string]: string
+    }
+    Core_PublicInvitationOut: {
+      user: components["schemas"]["Core_PublicInvitedUserOut"]
+      status: components["schemas"]["Core_InvitationStatus"]
+    }
+    Core_PublicInvitedUserOut: {
+      alias: string
+      created: boolean
+    }
+    CoreExtensions_AccountRequest: {
+      /** Format: uuid */
+      accountId: string
+      /** Format: uuid */
+      domainId: string
+      /** @description base64 SignedMsg(Req) */
+      signedPayload: string
+    }
+    CoreExtensions_AccountResponse: {
+      /** Format: uuid */
+      accountId: string
+      /** Format: uuid */
+      domainId: string
+      /** @description base64 SignedMsg(Resp) */
+      signedPayload: string
+      /** Format: uuid */
+      vaultId: string
+    }
+    CoreExtensions_BackupRequest: {
+      /** Format: uuid */
+      backupId: string
+      /** @description base64 SignedMsg(BackupReq) */
+      signedPayload: string
+      /** Format: uuid */
+      vaultId: string
+    }
+    CoreExtensions_BackupResponse: {
+      /** Format: uuid */
+      backupId: string
+      /** @description base64 SignedMsg(BackupResp) */
+      signedPayload: string
+      /** Format: uuid */
+      vaultId: string
+    }
+    /** @description Content of an import file (shared import format; see cold-interface.md §2.2). */
+    CoreExtensions_ColdVaultResponse: {
+      accounts: components["schemas"]["CoreExtensions_AccountResponse"][]
+      /** @description Signed backups (`BackupResp`), submitted to `POST internal/v1/backups/pending` as the entry's vault since CPROV-613. Optional on read (files produced by older components). */
+      backups?: components["schemas"]["CoreExtensions_BackupResponse"][]
+      manifests: components["schemas"]["CoreExtensions_ManifestResponse"][]
+      rewraps?: components["schemas"]["CoreExtensions_RewrapResponse"][]
+      transactions: components["schemas"]["CoreExtensions_TransactionResponse"][]
+      vaults: components["schemas"]["CoreExtensions_VaultResponse"][]
+    }
+    /** @description Content of the export file (shared export format; see cold-interface.md §2.1). */
+    CoreExtensions_HarmonizeExport: {
+      accounts: components["schemas"]["CoreExtensions_AccountRequest"][]
+      /** @description Pending backups of the vault (`BackupReq` to wrap secret material), carried over the cold path since CPROV-613. */
+      backups?: components["schemas"]["CoreExtensions_BackupRequest"][]
+      manifests: components["schemas"]["CoreExtensions_ManifestRequest"][]
+      rewraps?: components["schemas"]["CoreExtensions_RewrapRequest"][]
+      transactions: components["schemas"]["CoreExtensions_TransactionRequest"][]
+      /** Format: uuid */
+      vaultId: string
+    }
+    CoreExtensions_ImportCounts: {
+      /** @description Refused by HMZ */
+      refused: number
+      /** @description Accepted by HMZ in an earlier upload of the same entry; not re-sent. */
+      skipped: number
+      /** @description Accepted by HMZ in this import. */
+      submitted: number
+      total: number
+    }
+    CoreExtensions_ImportStatus: {
+      /** @description One entry per category present in the upload (accounts, transactions, manifests, rewraps, backups, vaults). */
+      categories: {
+        [key: string]: components["schemas"]["CoreExtensions_ImportCounts"]
+      }
+      entries: components["schemas"]["CoreExtensions_ImportCounts"]
+      errors: components["schemas"]["CoreExtensions_ErrorMessages"]
+      files: number
+      /** Format: uuid */
+      importId: string
+      /** @description Entries not yet answered. */
+      pending: number
+      /** @enum {string} */
+      status: "pending" | "running" | "completed" | "failed"
+    }
+    CoreExtensions_ManifestRequest: {
+      /** Format: uuid */
+      domainId: string
+      /** Format: uuid */
+      manifestId: string
+      signedPayload: string
+    }
+    CoreExtensions_ManifestResponse: {
+      /** Format: uuid */
+      domainId: string
+      /** Format: uuid */
+      manifestId: string
+      signedPayload: string
+      /** Format: uuid */
+      vaultId: string
+    }
+    CoreExtensions_RewrapRequest: {
+      /** Format: uuid */
+      rewrapSecretMaterialsId: string
+      signedPayload: string
+      /** Format: uuid */
+      vaultId: string
+    }
+    CoreExtensions_RewrapResponse: {
+      /** Format: uuid */
+      rewrapSecretMaterialsId: string
+      signedPayload: string
+      /** Format: uuid */
+      vaultId: string
+    }
+    CoreExtensions_TransactionRequest: {
+      signedPayload: string
+      /** Format: uuid */
+      transactionId: string
+    }
+    CoreExtensions_TransactionResponse: {
+      signedPayload: string
+      /** Format: uuid */
+      transactionId: string
+      /** Format: uuid */
+      vaultId: string
+    }
+    CoreExtensions_VaultResponse: {
+      /** @description base64 SignedMsg(InitResp) */
+      signedPayload: string
+      /** Format: uuid */
+      vaultId: string
     }
     Core_ApiBatchSignerSigningData: {
       participant: components["schemas"]["Core_Participant"]
@@ -18981,6 +19040,594 @@ export interface operations {
       }
     }
   }
+  getInvitations: {
+    parameters: {
+      query?: {
+        /** @description The number of entities to return. */
+        limit?: number
+        startingAfter?: string
+        /** @description Sort order applied to the query results. */
+        sortOrder?: components["schemas"]["Core_SortOrder"]
+        sortBy?: components["schemas"]["Core_InvitationSortBy"]
+        status?: components["schemas"]["Core_InvitationStatusFilter"][]
+        alias?: string
+        "roles[]"?: string[]
+      }
+      header?: never
+      path: {
+        /** @description Unique identifier for the domain. */
+        domainId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_InvitationPage"]
+          "text/json": components["schemas"]["CoreExtensions_InvitationPaginationResult"]
+        }
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError) */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  createInvitation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Unique identifier for the domain. */
+        domainId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["Core_InvitationIn"]
+        "text/json": components["schemas"]["CoreExtensions_InvitationIn"]
+        "application/*+json": components["schemas"]["CoreExtensions_InvitationIn"]
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_InvitationOut"]
+          "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
+        }
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError) */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  getInvitation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Unique identifier for the domain. */
+        domainId: string
+        /** @description Unique identifier for the invitation. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_InvitationOut"]
+          "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
+        }
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError) */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  cancelInvitation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Unique identifier for the domain. */
+        domainId: string
+        /** @description Unique identifier for the invitation. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_InvitationOut"]
+          "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
+        }
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError) */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  renewInvitation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Unique identifier for the domain. */
+        domainId: string
+        /** @description Unique identifier for the invitation. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_InvitationOut"]
+          "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
+        }
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError) */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  completeInvitation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Unique identifier for the domain. */
+        domainId: string
+        /** @description Unique identifier for the invitation. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_InvitationOut"]
+          "text/json": components["schemas"]["CoreExtensions_InvitationOut"]
+        }
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description One of: Invalid JWT (InvalidJwtError); User not authorized (PermissionDeniedError) */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  getPublicInvitation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Invitation identifier or invitation code. */
+        idOrCode: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_PublicInvitationOut"]
+          "text/json": components["schemas"]["CoreExtensions_PublicInvitationOut"]
+        }
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  answerInvitation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Invitation identifier or invitation code. */
+        idOrCode: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["Core_InvitationAnswerIn"]
+        "text/json": components["schemas"]["CoreExtensions_InvitationAnswerIn"]
+        "application/*+json": components["schemas"]["CoreExtensions_InvitationAnswerIn"]
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid request (InvalidRequestError) */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+      /** @description Entity or Domain not found (EntityNotFoundError) */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Core_ErrorMessage"]
+        }
+      }
+    }
+  }
+  exportPreparedOperations: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        vaultId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Export file. `Content-Disposition: attachment; filename="export-YYYY-MM-DDTHH-MM-SSZ.dat"` (UTC time of production, `-` instead of `:`; the `export-` prefix is the stage, the cold bridge writes `signed-…Z.dat` and `decoded-…Z.json`; readers ignore the name, CPROV-765). */
+      200: {
+        headers: {
+          "Content-Disposition"?: string
+          [name: string]: unknown
+        }
+        content: {
+          "application/octet-stream": string
+        }
+      }
+      /** @description `vaultId` is not a UUID (`reason` = `InvalidRequestError`). */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+      /** @description Missing, invalid, expired, wrong-audience, wrong-issuer or subject-less session, or, while `ColdBridge__OperatorRole` is set, a session HMZ refuses (a locked user) (`WWW-Authenticate: Bearer`, no body). */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Valid session whose user does not hold, in any domain, the HMZ role required by `ColdBridge__OperatorRole` (`reason` = `PermissionDeniedError`; the message names the role); HMZ is asked for the roles of the session and for nothing else. Never answered while that setting is unset (CUST-812). */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+      /**
+       * @description A pending-list fetch from HMZ failed. Same status as the existing service;
+       *     the body carries HMZ's `reason` and a `message` naming the failing fetch
+       *     (`... (fetching accounts/pending for vault <id>)`), see plan.md OQ-1.
+       */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+      /** @description The identity provider's signing keys could not be obtained, so the session could not be validated, or, while `ColdBridge__OperatorRole` is set, HMZ gave no usable answer about the roles of the session (`reason` = `SystemError`); nothing exported. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+    }
+  }
+  importSignedOperations: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "multipart/form-data": {
+          /** @description One or more import files (`ColdVaultResponse`), sealed with the service's passphrase (plaintext only when the passphrase is the plaintext marker); at most 100 parts. Empty files are ignored. */
+          files: string[]
+        }
+      }
+    }
+    responses: {
+      /** @description Every entry was accepted by HMZ (or skipped as accepted in an earlier upload). */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /**
+       * @description The upload has at least `ColdBridge__AsyncImportMinEntries` entries: every file was decoded
+       *     and the entries are being submitted in the background. `Location` points at the status
+       *     resource; the body is its first snapshot.
+       */
+      202: {
+        headers: {
+          /** @description `/v1/vaults/operations/signed/{importId}` */
+          Location?: string
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ImportStatus"]
+        }
+      }
+      /**
+       * @description Either the upload is malformed (`reason` = `InvalidRequestError`, fixed message: no `files`
+       *     part, every file empty, more than 100 `files` parts, not a multipart body, or more than
+       *     `ColdBridge__MaxEntriesPerUpload` entries: `Too many entries in the upload: <n> (limit <l>).`;
+       *     nothing submitted), or the payload could not be read (`reason` = `InvalidPayload`, nothing
+       *     submitted, even from the readable files of the same upload; the message is fixed, except
+       *     for the refusals decided on the file's prefix alone, which name themselves: the retired
+       *     format or an unknown version, to export again, and a plaintext file while the service
+       *     encrypts), or one or more entries were refused by HMZ (`ErrorMessages` with one
+       *     `additionalDetails` item per refusal: `reason` is HMZ's reason, `message` is HMZ's message
+       *     suffixed with ` (<category>:<id>)` where category is one of accounts, transactions,
+       *     manifests, rewraps, backups, vaults). A 2xx answer whose body cannot be read is a refusal
+       *     with the fixed message `unreadable answer from HMZ`.
+       *
+       *     When HMZ gives no usable answer for an entry (no answer after the client's retries, or a
+       *     502 / 503 / 504 / 429), the import stops: that entry and every entry not yet submitted are
+       *     listed with reason `SystemError` and a fixed message (`HMZ did not answer … after N
+       *     attempts` or the status text, then `not submitted: import aborted`); transport error text
+       *     never appears in the response.
+       */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessages"]
+        }
+      }
+      /** @description Missing, invalid, expired, wrong-audience, wrong-issuer or subject-less session, or, while `ColdBridge__OperatorRole` is set, a session HMZ refuses (a locked user) (`WWW-Authenticate: Bearer`, no body). */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Valid session whose user does not hold, in any domain, the HMZ role required by `ColdBridge__OperatorRole` (`reason` = `PermissionDeniedError`; the message names the role); HMZ is asked for the roles of the session and for nothing else. Never answered while that setting is unset (CUST-812). */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+      /** @description Request body exceeds `ColdBridge__MaxPayloadSizeBytes`; nothing submitted. */
+      413: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Every import slot is taken (`ColdBridge__MaxConcurrentImports`); `reason` = `SystemError`, message `too many imports in progress, retry later`; nothing submitted, retry later. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+      /** @description The identity provider's signing keys could not be obtained, so the session could not be validated, or, while `ColdBridge__OperatorRole` is set, HMZ gave no usable answer about the roles of the session (`reason` = `SystemError`); nothing submitted. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+    }
+  }
   GetAllProvidersForDomain: {
     parameters: {
       query?: never
@@ -20588,6 +21235,13 @@ export interface operations {
         }
         content?: never
       }
+      /** @description One of accountIds, or the path domain, is sponsored by another sponsor (existingSponsorAccountId in the body), or accountIds is sent to a sponsor that pays for both accounts and domains (code MIXED_SPONSOR_TYPE in the body) */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
     }
   }
   SponsorController_createSponsor_legacyDomain: {
@@ -20624,7 +21278,7 @@ export interface operations {
         }
         content?: never
       }
-      /** @description Sponsor already exists */
+      /** @description Sponsor already exists, or one of accountIds (or the path domain) is sponsored by another sponsor */
       409: {
         headers: {
           [name: string]: unknown
@@ -20895,6 +21549,13 @@ export interface operations {
         }
         content?: never
       }
+      /** @description The sponsor already pays for accounts (code MIXED_SPONSOR_TYPE in the body) */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
     }
   }
   SponsorListController_getSponsorableAccounts_legacyDomain: {
@@ -20953,8 +21614,22 @@ export interface operations {
           "application/json": components["schemas"]["GasStation_SponsoredModificationResponseDto"]
         }
       }
+      /** @description The list contains the sponsor account */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
       /** @description Sponsor not found */
       404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The sponsor already pays for domains (code MIXED_SPONSOR_TYPE in the body) */
+      409: {
         headers: {
           [name: string]: unknown
         }
@@ -21306,6 +21981,13 @@ export interface operations {
         }
         content?: never
       }
+      /** @description One of accountIds, or the path domain, is sponsored by another sponsor (existingSponsorAccountId in the body), or accountIds is sent to a sponsor that pays for both accounts and domains (code MIXED_SPONSOR_TYPE in the body) */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
     }
   }
   SponsorController_createSponsor: {
@@ -21342,7 +22024,7 @@ export interface operations {
         }
         content?: never
       }
-      /** @description Sponsor already exists */
+      /** @description Sponsor already exists, or one of accountIds (or the path domain) is sponsored by another sponsor */
       409: {
         headers: {
           [name: string]: unknown
@@ -21641,6 +22323,13 @@ export interface operations {
         }
         content?: never
       }
+      /** @description The sponsor already pays for accounts (code MIXED_SPONSOR_TYPE in the body) */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
     }
   }
   SponsorListController_getSponsorableAccounts: {
@@ -21699,8 +22388,22 @@ export interface operations {
           "application/json": components["schemas"]["GasStation_SponsoredModificationResponseDto"]
         }
       }
+      /** @description The list contains the sponsor account */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
       /** @description Sponsor not found */
       404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The sponsor already pays for domains (code MIXED_SPONSOR_TYPE in the body) */
+      409: {
         headers: {
           [name: string]: unknown
         }
@@ -21740,6 +22443,13 @@ export interface operations {
         }
         content?: never
       }
+      /** @description The target is the sponsor account */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
       /** @description Sponsor not found */
       404: {
         headers: {
@@ -21747,7 +22457,7 @@ export interface operations {
         }
         content?: never
       }
-      /** @description Already sponsored by another sponsor */
+      /** @description Already sponsored by another sponsor (existingSponsorAccountId in the body), or the sponsor already pays for domains (code MIXED_SPONSOR_TYPE) */
       409: {
         headers: {
           [name: string]: unknown
@@ -21899,6 +22609,13 @@ export interface operations {
         }
         content?: never
       }
+      /** @description The target is the sponsor account */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
       /** @description Sponsor not found */
       404: {
         headers: {
@@ -21906,7 +22623,7 @@ export interface operations {
         }
         content?: never
       }
-      /** @description Already sponsored by another sponsor */
+      /** @description Already sponsored by another sponsor (existingSponsorAccountId in the body), or the sponsor already pays for domains (code MIXED_SPONSOR_TYPE) */
       409: {
         headers: {
           [name: string]: unknown
@@ -23809,48 +24526,6 @@ export interface operations {
       }
     }
   }
-  getWebhookSigningKeys: {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    requestBody?: never
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          "*/*": components["schemas"]["EDS_WebhookSigningKeySet"]
-        }
-      }
-    }
-  }
-  getChannelAuditEvents: {
-    parameters: {
-      query?: never
-      header?: never
-      path: {
-        domainId: string
-      }
-      cookie?: never
-    }
-    requestBody?: never
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          "*/*": components["schemas"]["EDS_ChannelAuditEvent"][]
-        }
-      }
-    }
-  }
   SponsorListController_addSponsoredDomain: {
     parameters: {
       query?: never
@@ -23888,7 +24563,7 @@ export interface operations {
         }
         content?: never
       }
-      /** @description Already sponsored by another sponsor */
+      /** @description Already sponsored by another sponsor (existingSponsorAccountId in the body), or the sponsor already pays for accounts (code MIXED_SPONSOR_TYPE) */
       409: {
         headers: {
           [name: string]: unknown
@@ -23966,7 +24641,7 @@ export interface operations {
         }
         content?: never
       }
-      /** @description Already sponsored by another sponsor */
+      /** @description Already sponsored by another sponsor (existingSponsorAccountId in the body), or the sponsor already pays for accounts (code MIXED_SPONSOR_TYPE) */
       409: {
         headers: {
           [name: string]: unknown
@@ -24004,6 +24679,104 @@ export interface operations {
           [name: string]: unknown
         }
         content?: never
+      }
+    }
+  }
+  getWebhookSigningKeys: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "*/*": components["schemas"]["EDS_WebhookSigningKeySet"]
+        }
+      }
+    }
+  }
+  getChannelAuditEvents: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        domainId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "*/*": components["schemas"]["EDS_ChannelAuditEvent"][]
+        }
+      }
+    }
+  }
+  getImportStatus: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        importId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The current snapshot of the import. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ImportStatus"]
+        }
+      }
+      /** @description Missing, invalid, expired, wrong-audience, wrong-issuer or subject-less session, or, while `ColdBridge__OperatorRole` is set, a session HMZ refuses (a locked user) (`WWW-Authenticate: Bearer`, no body). */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Valid session whose user does not hold, in any domain, the HMZ role required by `ColdBridge__OperatorRole` (`reason` = `PermissionDeniedError`; the message names the role). Never answered while that setting is unset (CUST-812). */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+      /** @description Unknown import id, or one forgotten after a restart or newer imports (`reason` = `NotFound`). */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
+      }
+      /** @description The identity provider's signing keys could not be obtained, so the session could not be validated, or, while `ColdBridge__OperatorRole` is set, HMZ gave no usable answer about the roles of the session (`reason` = `SystemError`). */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CoreExtensions_ErrorMessage"]
+        }
       }
     }
   }
