@@ -10,6 +10,8 @@ export type GetUserInvitationsQueryParams =
 export type CreateUserInvitationPathParams =
   paths["/v1/domains/{domainId}/users/invitations"]["post"]["parameters"]["path"]
 
+export type Core_InvitationIn = components["schemas"]["Core_InvitationIn"]
+/** @deprecated Renamed to `Core_InvitationIn` in Custody 1.46.0. */
 export type CoreExtensions_InvitationIn = components["schemas"]["CoreExtensions_InvitationIn"]
 
 export type GetUserInvitationPathParams =
@@ -26,6 +28,8 @@ export type CompleteUserInvitationPathParams =
 
 export type FillUserInvitationPathParams =
   paths["/v1/users/invitations/{idOrCode}"]["post"]["parameters"]["path"]
+export type Core_InvitationAnswerIn = components["schemas"]["Core_InvitationAnswerIn"]
+/** @deprecated Renamed to `Core_InvitationAnswerIn` in Custody 1.46.0. */
 export type CoreExtensions_InvitationAnswerIn =
   components["schemas"]["CoreExtensions_InvitationAnswerIn"]
 
@@ -34,7 +38,12 @@ export type GetPublicUserInvitationPathParams =
 
 // Response types
 
+export type Core_InvitationOut = components["schemas"]["Core_InvitationOut"]
+export type Core_InvitationPage = components["schemas"]["Core_InvitationPage"]
+/** @deprecated Renamed to `Core_InvitationOut` in Custody 1.46.0. */
 export type CoreExtensions_InvitationOut = components["schemas"]["CoreExtensions_InvitationOut"]
 
+export type Core_PublicInvitationOut = components["schemas"]["Core_PublicInvitationOut"]
+/** @deprecated Renamed to `Core_PublicInvitationOut` in Custody 1.46.0. */
 export type CoreExtensions_PublicInvitationOut =
   components["schemas"]["CoreExtensions_PublicInvitationOut"]
