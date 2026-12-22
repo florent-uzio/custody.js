@@ -30,11 +30,18 @@ export function createVaults(t: Transport) {
      */
     importPreparedOperations: (
       body: ImportPreparedOperationsRequestBody,
-    ): Promise<CoreExtensions_ImportStatus | void> =>
-      t.post(URLs.vaultOperationsSigned, body.files, undefined, {
+    ): Promise<CoreExtensions_ImportStatus | void> => {
+      // The server only reads `files` parts that carry a filename
+      const form = new FormData()
+      body.files.forEach((file, index) => {
+        form.append("files", new Blob([file]), `import-${index}.dat`)
+      })
+
+      return t.post(URLs.vaultOperationsSigned, form, undefined, {
         headers: { "Content-Type": "multipart/form-data" },
         sign: false,
-      }),
+      })
+    },
 
     getImportStatus: (params: GetImportStatusPathParams): Promise<CoreExtensions_ImportStatus> =>
       t.get(URLs.vaultOperationsSignedImport, params),

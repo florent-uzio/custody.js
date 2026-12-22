@@ -92,7 +92,7 @@ describe("non-intent POST methods pass sign: false", () => {
 
   it("vaults.importPreparedOperations", async () => {
     const vaults = createVaults(mockTransport)
-    await vaults.importPreparedOperations({ files: {} } as any)
+    await vaults.importPreparedOperations({ files: [] })
 
     expect(mockTransport.post).toHaveBeenCalledWith(
       expect.anything(),
