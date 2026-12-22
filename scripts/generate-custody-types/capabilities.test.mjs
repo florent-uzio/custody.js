@@ -16,6 +16,12 @@ function doc(v, { paths = {}, schemas = {} } = {}) {
 }
 
 describe("extractCapabilities", () => {
+  it("collapses a doubled leading slash in a path", () => {
+    const d = doc("1.46.0", { paths: { "//v1/a": { get: {} } } })
+
+    expect(extractCapabilities(d).endpoints).toEqual(["GET /v1/a"])
+  })
+
   it("reads the app version from info.x-app-version", () => {
     expect(extractCapabilities(doc("1.35.4")).version).toBe("1.35.4")
   })

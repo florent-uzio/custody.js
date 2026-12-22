@@ -21,6 +21,12 @@ const spec = (
 })
 
 describe("extractCapabilitiesFromSpec", () => {
+  it("collapses a doubled leading slash in a path", () => {
+    const caps = extractCapabilitiesFromSpec(spec("1.46.0", { paths: { "//v1/x": { get: {} } } }))
+
+    expect([...caps.endpoints]).toEqual(["GET /v1/x"])
+  })
+
   it("reads the app version, endpoints, and schema names from a live spec", () => {
     const caps = extractCapabilitiesFromSpec(
       spec("1.40.0", {
