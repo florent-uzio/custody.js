@@ -19,10 +19,11 @@ export function createVaults(t: Transport) {
 
     get: (params: GetVaultPathParams): Promise<Core_ApiVault> => t.get(URLs.vault, params),
 
+    /** Resolves to the content of the export file, sealed or plaintext JSON. */
     exportPreparedOperations: (
       params: ExportPreparedOperationsPathParams,
     ): Promise<Core_ExportPreparedOperationsResponse> =>
-      t.get(URLs.vaultOperationsPrepared, params),
+      t.get(URLs.vaultOperationsPrepared, params, undefined, { rawResponse: true }),
 
     /**
      * Resolves to the import status when the server answers `202` and submits the entries in the

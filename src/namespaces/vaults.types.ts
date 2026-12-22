@@ -27,6 +27,6 @@ export type Core_ApiVault =
   operations["getVault"]["responses"]["200"]["content"]["application/json"]
 
 export type Core_ExportPreparedOperationsResponse =
-  paths["/v1/vaults/{vaultId}/operations/prepared"]["get"]["responses"]["200"]["content"]
+  paths["/v1/vaults/{vaultId}/operations/prepared"]["get"]["responses"]["200"]["content"]["application/octet-stream"]
 
 export type CoreExtensions_ImportStatus = components["schemas"]["CoreExtensions_ImportStatus"]

@@ -7,16 +7,16 @@ import type { RequestConfig, Transport } from "./transport.types.js"
 
 /**
  * Strips the SDK-only keys from a request config before it reaches axios.
- * `surface` is consumed by the version guard; `sign` is consumed by ApiService,
- * which destructures it itself.
+ * `surface` is consumed by the version guard; `sign` and `rawResponse` are
+ * consumed by ApiService, which destructures them itself.
  */
 function toAxiosConfig(
   config?: RequestConfig,
-): (AxiosRequestConfig & { sign?: boolean }) | undefined {
+): (AxiosRequestConfig & { sign?: boolean; rawResponse?: boolean }) | undefined {
   if (!config) return undefined
   const rest: RequestConfig = { ...config }
   delete rest.surface
-  return rest as AxiosRequestConfig & { sign?: boolean }
+  return rest as AxiosRequestConfig & { sign?: boolean; rawResponse?: boolean }
 }
 
 /**

@@ -679,6 +679,27 @@ MC4CAQAwBQYDK2VwBCIEIOrNTK/ChGQUdwitzdtwnhxfaBgRhR7vQaUxwXWTptnL
     })
   })
 
+  describe("get with rawResponse", () => {
+    const transformFor = async () => {
+      mockAxiosInstance.get.mockResolvedValue({ data: "" })
+      await apiService.get("/export", undefined, { rawResponse: true } as any)
+      return mockAxiosInstance.get.mock.calls[0]![1].transformResponse
+    }
+
+    it("keeps a successful body as text, even when it is JSON", async () => {
+      const transform = await transformFor()
+
+      expect(transform('{ "a": 1 }', {}, 200)).toBe('{ "a": 1 }')
+    })
+
+    it("still parses an error body", async () => {
+      const transform = await transformFor()
+
+      expect(transform('{"reason":"SystemError"}', {}, 500)).toEqual({ reason: "SystemError" })
+      expect(transform("Bad gateway", {}, 502)).toBe("Bad gateway")
+    })
+  })
+
   describe("post", () => {
     it("should make POST request and return data", async () => {
       const mockResponse = { data: { id: "456", status: "created" } }

@@ -23,3 +23,15 @@ describe("vaults.importPreparedOperations", () => {
     ])
   })
 })
+
+describe("vaults.exportPreparedOperations", () => {
+  it("asks for the export file as received", async () => {
+    const transport = createFakeTransport()
+
+    await createVaults(transport).exportPreparedOperations({ vaultId: "v" })
+
+    expect(transport.get).toHaveBeenCalledWith(expect.anything(), { vaultId: "v" }, undefined, {
+      rawResponse: true,
+    })
+  })
+})
