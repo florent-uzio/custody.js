@@ -1,5 +1,37 @@
 # custody
 
+## 3.2.0
+
+### Minor Changes
+
+- 48c0205: Sync OpenAPI specs to Custody 1.45.0 and regenerate types. 1.45.0 adds the `PUT` and `DELETE /v1/domains/{domainId}/account/{entityId}/sponsored-domains/{sponsoredDomainId}` operations (`SponsorListController_addSponsoredDomain`, `SponsorListController_removeSponsoredDomain`), plus their obsolete `/v1/domain/...` twins. It adds the `Core_ExpireWhen` schema (`notPreparedWithinHours`, 1 to 168, default 168) as an optional `expireWhen` on `Core_v0_CreateTransactionOrder`, `Core_v0_CreateTransferOrder`, `Core_Propose_v0_CreateTransactionOrder` and `Core_TransactionOrder`, and the `Expiration` cause on `Core_ApiInterruptedTransactionCause`. `EDS_Channel`, `EDS_ChannelCreate` and `EDS_ChannelUpdate` gain an optional `scope` (`SELF`, `DESCENDANTS`, `SELF_AND_DESCENDANTS`). `GET /v1/domains/{domainId}/omnibus/{omnibusId}/transfers` gains a `custodyTransactionOrderIds` query filter (at most 50), with which `createdAfter` and `createdBefore` become optional. The known-version capability map gains `1.45.0`.
+
+  The SDK exposes the new endpoints as `client.sponsors.addSponsoredDomain(params)` and `client.sponsors.removeSponsoredDomain(params)`.
+
+- 2825c1c: Sync OpenAPI specs to Custody 1.46.0 and 1.43.12 and regenerate types. The known-version capability map gains both versions.
+
+  1.46.0:
+
+  - Adds `GET /v1/vaults/operations/signed/{importId}`, exposed as `client.vaults.getImportStatus(params)`. `POST /v1/vaults/operations/signed` can now answer `202` with a `CoreExtensions_ImportStatus`, so `client.vaults.importPreparedOperations` resolves to that status or nothing.
+  - Renames the user invitation schemas from `CoreExtensions_*` to `Core_*`. `client.userInvitations.*` now uses `Core_InvitationIn`, `Core_InvitationAnswerIn`, `Core_InvitationOut` and `Core_PublicInvitationOut` (whose `user` gains `created`). The `CoreExtensions_Invitation*` types stay exported as deprecated.
+  - Fixes the return type of `client.userInvitations.list` to the page it returns, `Core_InvitationPage`, instead of a single invitation.
+
+    1.46.0 and 1.43.12:
+
+  - `GasStation_SponsorResponseDto` gains a required `accounts` list (`GasStation_SponsoredAccountDto`); `accountIds` on the sponsor create and update bodies is capped at 100.
+  - `Core_LedgerParameters_Sui` gains an optional `chainId`.
+  - The Canton transfer `memo` limit rises from 255 to 1000 characters.
+  - Sponsorship endpoints document new `400` / `409` errors (`MIXED_SPONSOR_TYPE`, already sponsored by another sponsor).
+
+    1.43.12 also backports the `PUT` and `DELETE .../sponsored-domains/{sponsoredDomainId}` operations (already `client.sponsors.addSponsoredDomain` / `removeSponsoredDomain`) and the `custodyTransactionOrderIds` filter on omnibus transfers.
+
+### Patch Changes
+
+- 0b1d5cb: Fix the version guard rejecting endpoints that a release's spec spells with a doubled leading slash (`//v1/…`), with `UnsupportedInVersionError`. This affected `client.sponsors.*` calls, and the `client.vaults` operation export and import on 1.46.0.
+- a4f864c: Drop the `dayjs` dependency: the intent envelope's `expiryAt` is now computed with native `Date`. Expiry is exactly `expiryDays × 24h` from now, with no local-timezone/DST adjustment, and a fractional `expiryDays` is honoured instead of rounded to whole days.
+- d20b034: Fix `client.vaults.exportPreparedOperations`: it now resolves to the export file as a `string`. It was typed as `{ "application/octet-stream": string }`, and a plaintext export was parsed into an object.
+- 83a7ac2: Fix `client.vaults.importPreparedOperations`, which sent its files as multipart fields named `0`, `1`, … instead of the `files` parts the server reads.
+
 ## 3.1.0
 
 ### Minor Changes
