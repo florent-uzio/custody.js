@@ -707,9 +707,9 @@ try {
 
 `UnsupportedInVersionError` extends `CustodyError`, so existing
 `catch (error instanceof CustodyError)` handlers still catch it. If no version
-can be resolved (detection fails, or neither `apiVersion` nor
-`autoDetectVersion` produced a resolved version), the SDK fails open — calls
-pass through and the backend remains the ultimate authority.
+can be resolved (detection fails or gets an invalid spec, or neither
+`apiVersion` nor `autoDetectVersion` produced a resolved version), the SDK fails
+open — calls pass through and the backend remains the ultimate authority.
 
 ## License
 

@@ -113,7 +113,8 @@ export class RippleCustody {
       console.warn(
         "[ripple-custody] Could not resolve the backend version; capability gating is " +
           "disabled. Calls pass through and the backend enforces what it supports. " +
-          "Set `apiVersion`, or ensure the instance's OpenAPI endpoint is reachable.",
+          "Set `apiVersion`, or ensure the instance's OpenAPI endpoint is reachable and " +
+          "returns a valid spec.",
       )
 
     // Resolve the version guard first so an unknown apiVersion fails fast,
@@ -206,7 +207,7 @@ export class RippleCustody {
    *
    * Throws `CustodyError` if no version can ever be resolved (`apiVersion`
    * unset and `autoDetectVersion: false`), or if live detection fails (e.g.
-   * the instance's OpenAPI endpoint is unreachable).
+   * the instance's OpenAPI endpoint is unreachable or returns an invalid spec).
    */
   public async backendVersion(): Promise<string> {
     try {
@@ -214,7 +215,8 @@ export class RippleCustody {
     } catch (error) {
       throw new CustodyError(
         {
-          reason: "Could not determine the backend version: fetching the live OpenAPI spec failed.",
+          reason:
+            "Could not determine the backend version: resolving it from the live OpenAPI spec failed.",
         },
         undefined,
         error as Error,

@@ -114,11 +114,11 @@ property, so the default would throw inside the SDK before the call went out.
 the internal document at `?scope=internal&layout=`, so `detectCapabilities`
 fetches it concurrently with the public one. The public fetch is required (a
 failure fails open as before); the internal fetch is **tolerated** — an instance
-that predates it, or doesn't expose it, resolves to `surfaces: ["public"]` and
-internal calls pass through. The internal URL is derived from `apiUrl`, so no
-new client option is needed; a caller-supplied `specSource` (an override of spec
-fetching wholesale, typically a test) disables internal detection rather than
-issuing an HTTP call behind it.
+that predates it, doesn't expose it, or answers with a malformed document
+(ADR-0003) resolves to `surfaces: ["public"]` and internal calls pass through.
+The internal URL is derived from `apiUrl`, so no new client option is needed; a
+caller-supplied `specSource` (an override of spec fetching wholesale, typically a
+test) disables internal detection rather than issuing an HTTP call behind it.
 
 **7. No public API surface changes.** `apiVersion` still enumerates official
 releases; `surface` is an internal plumbing detail of `RequestConfig`. Internal

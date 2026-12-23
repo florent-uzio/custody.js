@@ -103,6 +103,12 @@ describe("RippleCustody live-spec auto-detection", () => {
     await expect(client.ready()).rejects.toThrow("spec endpoint unreachable")
   })
 
+  it("ready() rejects when the live document is not a valid spec", async () => {
+    const client = new RippleCustody({ ...creds, specSource: fakeSource("") })
+
+    await expect(client.ready()).rejects.toThrow(/invalid OpenAPI spec/)
+  })
+
   it("autoDetectVersion: false disables detection (no fetch)", async () => {
     const specSource = fakeSource(noBatchSpec)
     const client = new RippleCustody({ ...creds, specSource, autoDetectVersion: false })
@@ -161,6 +167,23 @@ describe("RippleCustody fail-open (unresolved version)", () => {
     warn.mockRestore()
   })
 
+  it.each([
+    ["empty", ""],
+    ["not an object", "<!doctype html><html></html>"],
+    ["path-less", { message: "x" }],
+  ])("fails open with a single warning when the live document is %s", async (_label, doc) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const client = new RippleCustody({ ...creds, specSource: { fetchSpec: async () => doc } })
+
+    const first = await client.xrpl.proposeBatch(mixedSequencingPayload, []).catch((e) => e)
+    const second = await client.xrpl.proposeBatch(mixedSequencingPayload, []).catch((e) => e)
+
+    expect(first).not.toBeInstanceOf(UnsupportedInVersionError)
+    expect(second).not.toBeInstanceOf(UnsupportedInVersionError)
+    expect(warn).toHaveBeenCalledOnce()
+    warn.mockRestore()
+  })
+
   it("warns once when auto-detect is disabled and no apiVersion is set", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
     const client = new RippleCustody({ ...creds, autoDetectVersion: false })
@@ -175,6 +198,7 @@ describe("RippleCustody fail-open (unresolved version)", () => {
 
 describe("RippleCustody.backendVersion()", () => {
   const fakeSource = (spec: unknown) => ({ fetchSpec: vi.fn(async () => spec) })
+  const paths = { "/v1/intents": { post: {} } }
 
   it("returns the explicit apiVersion without triggering detection", async () => {
     const specSource = fakeSource({ info: { "x-app-version": "1.99.0" } })
@@ -185,14 +209,14 @@ describe("RippleCustody.backendVersion()", () => {
   })
 
   it("auto-detects and returns the live spec's x-app-version", async () => {
-    const specSource = fakeSource({ info: { "x-app-version": "1.36.4" } })
+    const specSource = fakeSource({ info: { "x-app-version": "1.36.4" }, paths })
     const client = new RippleCustody({ ...creds, specSource })
 
     await expect(client.backendVersion()).resolves.toBe("1.36.4")
   })
 
   it('returns "unknown" when the live spec has no x-app-version', async () => {
-    const specSource = fakeSource({ info: {} })
+    const specSource = fakeSource({ info: {}, paths })
     const client = new RippleCustody({ ...creds, specSource })
 
     await expect(client.backendVersion()).resolves.toBe("unknown")
@@ -207,6 +231,13 @@ describe("RippleCustody.backendVersion()", () => {
         },
       },
     })
+
+    await expect(client.backendVersion()).rejects.toBeInstanceOf(CustodyError)
+    await expect(client.backendVersion()).rejects.toThrow(/live OpenAPI spec failed/)
+  })
+
+  it("throws a CustodyError when the live document is not a valid spec", async () => {
+    const client = new RippleCustody({ ...creds, specSource: fakeSource("") })
 
     await expect(client.backendVersion()).rejects.toBeInstanceOf(CustodyError)
     await expect(client.backendVersion()).rejects.toThrow(/live OpenAPI spec failed/)

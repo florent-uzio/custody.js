@@ -1,5 +1,6 @@
 import axios from "axios"
 
+import { CustodyError } from "../models/index.js"
 import type { ApiSurface, ResolvedCapabilities } from "./version-guard.js"
 
 /**
@@ -70,12 +71,18 @@ export function extractCapabilitiesFromSpec(
 /**
  * Fetches the live spec(s) and derives the capability set.
  *
+ * A document that yields no endpoints is not a usable spec (an empty body, an
+ * HTML page, an error object…), whatever its HTTP status. Gating on it would
+ * block every call, so it counts as a failed fetch (ADR-0003).
+ *
  * The public document is required — a failure there propagates and the guard
  * fails open as it always has. `internalSource` is **best-effort**: instances
  * that predate the internal document, or don't expose it, simply resolve to
  * public-only capabilities, and internal calls then pass through unguarded
  * rather than every one of them throwing (ADR-0007). Both are fetched
  * concurrently, once, on first use.
+ *
+ * @throws {CustodyError} If the public document is not a usable spec.
  */
 export async function detectCapabilities(
   source: SpecSource,
@@ -87,9 +94,16 @@ export async function detectCapabilities(
   ])
 
   const publicCaps = extractCapabilitiesFromSpec(spec)
-  if (internalSpec === undefined) return publicCaps
+  if (publicCaps.endpoints.size === 0) {
+    throw new CustodyError({
+      reason: "The instance returned an invalid OpenAPI spec: it lists no endpoints.",
+    })
+  }
 
+  // Also covers an internal document that was never fetched or failed to be.
   const internalCaps = extractCapabilitiesFromSpec(internalSpec, "internal")
+  if (internalCaps.endpoints.size === 0) return publicCaps
+
   return {
     // The public document names the release; the internal one repeats it.
     appVersion: publicCaps.appVersion,
