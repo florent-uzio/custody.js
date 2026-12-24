@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from "vitest"
 
+import { CustodyError } from "../models/index.js"
 import {
   buildOpenApiUrl,
   detectCapabilities,
   extractCapabilitiesFromSpec,
   type SpecSource,
 } from "./detect.js"
+import { UnsupportedInVersionError, VersionGuard } from "./version-guard.js"
 
 const spec = (
   version: string,
@@ -19,6 +21,18 @@ const spec = (
   paths,
   components: { schemas },
 })
+
+/** Answers an OpenAPI endpoint can give with a `200` that are not a usable spec. */
+const invalidSpecs: Array<[string, unknown]> = [
+  ["an empty body", ""],
+  ["undefined", undefined],
+  ["null", null],
+  ["an HTML page", "<!doctype html><html></html>"],
+  ["an empty object", {}],
+  ["an error object", { message: "x" }],
+  ["a spec with no paths", { info: { "x-app-version": "1.46.0" } }],
+  ["a spec with empty paths", spec("1.46.0", { schemas: { Foo: {} } })],
+]
 
 describe("extractCapabilitiesFromSpec", () => {
   it("collapses a doubled leading slash in a path", () => {
@@ -54,7 +68,9 @@ describe("extractCapabilitiesFromSpec", () => {
 describe("detectCapabilities", () => {
   it("fetches via the SpecSource once and extracts capabilities", async () => {
     const source: SpecSource = {
-      fetchSpec: vi.fn(async () => spec("2.0.0", { schemas: { Only: {} } })),
+      fetchSpec: vi.fn(async () =>
+        spec("2.0.0", { paths: { "/v1/x": { get: {} } }, schemas: { Only: {} } }),
+      ),
     }
 
     const caps = await detectCapabilities(source)
@@ -62,6 +78,22 @@ describe("detectCapabilities", () => {
     expect(caps.appVersion).toBe("2.0.0")
     expect(caps.schemas.has("Only")).toBe(true)
     expect(source.fetchSpec).toHaveBeenCalledOnce()
+  })
+
+  it.each(invalidSpecs)("rejects when the public document is %s", async (_label, doc) => {
+    const detection = detectCapabilities({ fetchSpec: async () => doc })
+
+    await expect(detection).rejects.toBeInstanceOf(CustodyError)
+    await expect(detection).rejects.toThrow(/invalid OpenAPI spec/)
+  })
+
+  it("still gates on a spec with paths but no x-app-version", async () => {
+    const caps = await detectCapabilities({
+      fetchSpec: async () => ({ paths: { "/v1/x": { get: {} } } }),
+    })
+
+    expect(caps.appVersion).toBe("unknown")
+    expect([...caps.endpoints]).toEqual(["GET /v1/x"])
   })
 })
 
@@ -119,6 +151,23 @@ describe("detectCapabilities with an internal spec source", () => {
     expect(caps.endpoints).toEqual(new Set(["GET /v1/users"]))
     expect([...caps.surfaces]).toEqual(["public"])
   })
+
+  it.each(invalidSpecs)(
+    "gates public calls and passes internal ones through when the internal document is %s",
+    async (_label, doc) => {
+      const guard = VersionGuard.deferred(() =>
+        detectCapabilities({ fetchSpec: async () => publicSpec }, { fetchSpec: async () => doc }),
+      )
+
+      await expect(guard.checkEndpoint("GET", "/v1/users")).resolves.toBeUndefined()
+      await expect(guard.checkEndpoint("GET", "/v1/gone")).rejects.toBeInstanceOf(
+        UnsupportedInVersionError,
+      )
+      await expect(
+        guard.checkEndpoint("GET", "/internal/v1/users", "internal.users.list", "internal"),
+      ).resolves.toBeUndefined()
+    },
+  )
 
   it("still propagates a failure to fetch the public document", async () => {
     const source: SpecSource = {

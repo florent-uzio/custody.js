@@ -36,6 +36,11 @@ detection failed (unreachable/malformed spec) **or** auto-detect is disabled and
 no `apiVersion` was given — the guard is **disabled**: all calls pass through,
 one warning is emitted, and the backend rejects anything unsupported itself.
 
+A spec is **malformed** when no endpoint can be read from it: an empty body, an
+HTML page, an error object, a document with no `paths`. Its HTTP status does not
+matter. A spec that lists endpoints but has no `x-app-version` is **not**
+malformed: it still gates, and the version reads `"unknown"`.
+
 This **replaces** the original "default to the highest version" idea. Defaulting
 to the highest bundled version would gate confidently _wrong_ against any
 instance that isn't exactly that version (blocking endpoints it has, allowing
